@@ -1,0 +1,28 @@
+# Maintainer: auxdev2
+pkgname=studycards
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Command-line spaced repetition flashcards with SM-2 scheduling"
+arch=('x86_64' 'aarch64')
+url="https://github.com/auxdev2/studycards"
+license=('MIT')
+depends=('gcc-libs')
+makedepends=('cmake' 'gcc')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cmake -S "$pkgname-$pkgver" -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build -j"$(nproc)"
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

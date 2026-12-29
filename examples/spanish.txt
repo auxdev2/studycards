@@ -1,0 +1,6 @@
+# studycards card file
+# one card per line: front<TAB>back, or front :: back
+la casa	the house
+el perro	the dog
+la ciudad :: the city
+# lines starting with a hash and blank lines are ignored
